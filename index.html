@@ -66,8 +66,8 @@ textarea{width:100%;padding:11px;border:1px solid var(--ln);border-radius:12px;b
 .ar2{font:1.25rem/2 "Noto Naskh Arabic","Amiri",serif;direction:rtl;text-align:right;margin:.2rem 0}
 footer{text-align:center;padding:6px 16px 30px;color:var(--mut);font-size:.9rem}
 footer a{color:var(--pri);font-weight:800;text-decoration:none}
-nav.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px 14px 6px;max-width:640px;margin:auto}
-nav.mg button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px 10px;border:0;border-radius:16px;background:#fff;color:var(--ink);font:700 .85rem Nunito,system-ui,sans-serif;box-shadow:0 2px 10px rgba(10,80,47,.1);cursor:pointer}
+nav.mg{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:12px 14px 6px;max-width:640px;margin:auto}
+nav.mg button{grid-column:span 2;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px 10px;border:0;border-radius:16px;background:#fff;color:var(--ink);font:700 .85rem Nunito,system-ui,sans-serif;box-shadow:0 2px 10px rgba(10,80,47,.1);cursor:pointer}
 nav.mg i{width:44px;height:44px;border-radius:14px;background:var(--soft);color:var(--pri);display:grid;place-items:center}
 nav.mg svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav.mg button.on{background:var(--pri);color:#fff;box-shadow:inset 0 -3px 0 var(--yel),0 2px 10px rgba(10,80,47,.2)}
@@ -87,17 +87,23 @@ details.card>p{margin:.5rem 0}
 .pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f3c623,#fff);border-radius:99px}
 .pct{font-weight:800;font-size:1.5rem;font-variant-numeric:tabular-nums}
 nav.mg button:last-child:nth-child(3n+1){grid-column:1/-1;flex-direction:row;justify-content:center;gap:12px}
+nav.mg button:last-child:nth-child(3n+2),nav.mg button:nth-last-child(2):nth-child(3n+1){grid-column:span 3;flex-direction:row;justify-content:center;gap:10px}
 .toast{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;max-width:480px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--pri2);color:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 4px 16px rgba(0,0,0,.3)}
 .toast .btn{background:#fff;border-color:#fff}
+.bn{width:calc(100% - 28px);max-width:612px;margin:12px auto 0;padding:12px 16px;border-radius:18px;background:linear-gradient(135deg,#0a4f2d,#1f8a3d);color:#fff;text-align:center;border:2px solid var(--yel);box-shadow:0 3px 12px rgba(10,80,47,.25)}
+.bn .bs{font-size:.8rem;opacity:.85;font-weight:600}.bn .bb{font-weight:800;font-size:2.7rem;line-height:1.1;color:var(--yel)}.bn .bt{font-weight:700}
+body.sub .bn{display:none}
+.chp{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 2px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4cc46a"/><stop offset="1" stop-color="#05502f"/></linearGradient></defs>
 <symbol id="logo" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="url(#lgd)"/><g fill="#fff"><path d="M33 58a17 17 0 0 1 34 0z"/><rect x="49" y="32" width="2" height="9"/><path d="M50 20a5.5 5.5 0 1 0 4 9a4.4 4.4 0 1 1-4-9z"/><rect x="22" y="42" width="6" height="20"/><path d="M22 42l3-9 3 9z"/><rect x="72" y="42" width="6" height="20"/><path d="M72 42l3-9 3 9z"/><rect x="20" y="58" width="60" height="6" rx="1.5"/></g><path d="M46 58v-6a4 4 0 0 1 8 0v6z" fill="#17703d"/><text x="50" y="84" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="Nunito,system-ui,sans-serif">IZH</text></symbol></svg>
 <div id="sp"><svg class="ring" viewBox="0 0 150 150"><circle cx="75" cy="75" r="73" fill="#fff"/><g class="spin" fill="none" stroke-width="14"><circle cx="75" cy="75" r="60" stroke="#7be08b" stroke-dasharray="112 265"/><circle cx="75" cy="75" r="60" stroke="#2fa84f" stroke-dasharray="112 265" transform="rotate(120 75 75)"/><circle cx="75" cy="75" r="60" stroke="#0a5c36" stroke-dasharray="112 265" transform="rotate(240 75 75)"/></g><use href="#logo" x="25" y="25" width="100" height="100"/></svg>
 <h1>IZH-RAMADHAN</h1><div class="sub">TEMAN PUASA &amp; ZAKAT</div><div class="stt" id="stt" role="status"></div><div class="pb" id="spb" role="progressbar" aria-label="Memuat aplikasi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="pbi"></i></div><div class="pct" id="pct">0%</div></div>
 <header><svg class="lg"><use href="#logo"/></svg><div><h1>IZH-RAMADHAN</h1><div id="hj"></div></div></header>
+<div class="bn" id="bn" role="status"><div class="bs" id="hs"></div><div class="bb" id="hb"></div><div class="bt" id="hsub"></div></div>
 <div class="mq" role="marquee" aria-label="Selamat datang di IZH-RAMADHAN"><span class="mqt">Selamat datang di IZH-RAMADHAN ✦ Marhaban ya Ramadhan, semoga Allah subhanahu wa ta’ala menerima puasa dan amal ibadah kita ✦ Semoga bulan penuh berkah ini membawa ampunan, ketenangan, dan kebaikan bagi keluarga kita ✦ Barakallahu fiikum, jazakumullahu khairan atas kunjungan Anda ✦ Mari perbanyak sedekah, doa, dan tilawah Al-Qur’an</span></div>
 <button class="mt" id="mt" aria-label="Buka atau tutup menu">☰ Menu · <b id="mtt">Beranda</b></button>
-<nav class="mg" aria-label="Menu utama"><button data-t="beranda" class="on"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></i>Beranda</button><button data-t="panduan"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5c3-1.5 6-1.5 10 1 4-2.5 7-2.5 10-1v14c-3-1.5-6-1.5-10 1-4-2.5-7-2.5-10-1z"/><path d="M12 6v14"/></svg></i>Panduan</button><button data-t="fikih"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17v.01"/></svg></i>Tanya Jawab</button><button data-t="jadwal"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i>Jadwal</button><button data-t="sunnah"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/><path d="M17 3v4M15 5h4"/></svg></i>Sunnah</button><button data-t="zakat"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.2C14 8.2 13.1 7.7 12 7.7c-1.5 0-2.6.8-2.6 2 0 3 5.2 1.7 5.2 4.6 0 1.2-1.1 2-2.6 2-1.2 0-2.2-.6-2.7-1.6M12 5.8v1.9M12 16.3v1.9"/></svg></i>Zakat</button><button data-t="fidyah"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-9-9.5C1.6 6.5 5 4 8 5.5c1.8.9 3 2.5 4 3.5 1-1 2.2-2.6 4-3.5 3-1.5 6.4 1 5 5C19 15.5 12 20 12 20z"/></svg></i>Fidyah</button><button data-t="qadha"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></i>Qadha</button><button data-t="qiyam"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.4 5 5.6.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.6-.8z"/></svg></i>Qiyam</button><button data-t="idulfitri"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M7.5 8a2.5 2.5 0 1 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 1 1 0 5"/></svg></i>Idulfitri</button><button data-t="lemah"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></svg></i>Hadits Lemah</button><button data-t="tilawah"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3z"/><path d="M5 18a3 3 0 0 1 3-3h11M9 7h6"/></svg></i>Tilawah</button><button data-t="rujukan"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="M16.5 5.5l3.8 1-3.6 14.2-3.8-1z"/></svg></i>Rujukan</button><button data-t="tentang"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></i>Tentang</button><button data-t="saran"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.5A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg></i>Kritik Saran</button><button data-t="panduanapp"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></i>Panduan Aplikasi</button></nav>
+<nav class="mg" aria-label="Menu utama"><button data-t="beranda" class="on"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></i>Beranda</button><button data-t="panduan"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5c3-1.5 6-1.5 10 1 4-2.5 7-2.5 10-1v14c-3-1.5-6-1.5-10 1-4-2.5-7-2.5-10-1z"/><path d="M12 6v14"/></svg></i>Panduan</button><button data-t="fikih"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17v.01"/></svg></i>Tanya Jawab</button><button data-t="jadwal"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i>Jadwal</button><button data-t="sunnah"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/><path d="M17 3v4M15 5h4"/></svg></i>Sunnah</button><button data-t="zakat"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.2C14 8.2 13.1 7.7 12 7.7c-1.5 0-2.6.8-2.6 2 0 3 5.2 1.7 5.2 4.6 0 1.2-1.1 2-2.6 2-1.2 0-2.2-.6-2.7-1.6M12 5.8v1.9M12 16.3v1.9"/></svg></i>Zakat</button><button data-t="fidyah"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-9-9.5C1.6 6.5 5 4 8 5.5c1.8.9 3 2.5 4 3.5 1-1 2.2-2.6 4-3.5 3-1.5 6.4 1 5 5C19 15.5 12 20 12 20z"/></svg></i>Fidyah</button><button data-t="qadha"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></i>Qadha</button><button data-t="qiyam"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.4 5 5.6.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.6-.8z"/></svg></i>Qiyam</button><button data-t="idulfitri"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M7.5 8a2.5 2.5 0 1 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 1 1 0 5"/></svg></i>Idulfitri</button><button data-t="lemah"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></svg></i>Hadits Lemah</button><button data-t="tilawah"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3z"/><path d="M5 18a3 3 0 0 1 3-3h11M9 7h6"/></svg></i>Tilawah</button><button data-t="rujukan"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="M16.5 5.5l3.8 1-3.6 14.2-3.8-1z"/></svg></i>Rujukan</button><button data-t="tentang"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></i>Tentang</button><button data-t="saran"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.5A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg></i>Kritik Saran</button><button data-t="donasi"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2M7 6V4h10v2"/></svg></i>Donasi</button><button data-t="panduanapp"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></i>Panduan Aplikasi</button></nav>
 <main>
 
 <section id="beranda" class="tab on">
@@ -105,13 +111,14 @@ nav.mg button:last-child:nth-child(3n+1){grid-column:1/-1;flex-direction:row;jus
   <p>“Wahai orang-orang yang beriman! Diwajibkan atas kamu berpuasa sebagaimana diwajibkan atas orang-orang sebelum kamu agar kamu bertakwa.” <b>(QS Al-Baqarah: 183)</b></p>
   <div class="ar2" lang="ar">مَنْ صَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ</div>
   <p class="mut" style="margin-bottom:0">Nabi ﷺ bersabda: “Barangsiapa berpuasa Ramadan karena iman dan mengharap pahala dari Allah, diampuni dosanya yang telah lalu.” <b>(HR Bukhari dan Muslim)</b></p></div>
- <div class="card"><div class="lbl" id="hs"></div><div class="big" id="hb"></div><div class="mut" id="hsub"></div></div>
+ 
  <div class="tri"><div class="card st"><b id="s1"></b><span>Imsak</span></div><div class="card st"><b id="s2"></b><span>Subuh</span></div><div class="card st"><b id="s3"></b><span>Magrib</span></div></div>
  <p class="mut" id="hl" style="margin:0 0 12px"></p>
  <div class="card note"><h3>Penetapan awal puasa dan hari raya</h3>
   <p style="margin:0">Awal Ramadan dan Idulfitri mengikuti keputusan MUI yang disampaikan melalui sidang isbat bersama pemerintah (Fatwa MUI No. 2 Tahun 2004), bukan penetapan perorangan atau organisasi tertentu.</p>
   <p class="mut" id="st" style="margin:.6rem 0 0"></p></div>
  <div class="card"><h3>Puasa sunnah terdekat</h3><div id="soon"></div></div>
+ <div class="card"><h3>Dukung aplikasi ini</h3><p class="mut" style="margin:0 0 10px">Aplikasi ini gratis. Jika bermanfaat, Anda dapat berdonasi seikhlasnya.</p><button class="btn" data-go="donasi">Donasi seikhlasnya</button></div>
  <div class="card"><h3>Larangan berpuasa</h3><p class="mut" style="margin:0">Haram berpuasa pada 1 Syawal (Idulfitri), 10 Dzulhijjah (Iduladha), dan hari tasyrik 11–13 Dzulhijjah (HR Muslim).</p></div>
 </section>
 
@@ -280,10 +287,25 @@ nav.mg button:last-child:nth-child(3n+1){grid-column:1/-1;flex-direction:row;jus
  <div class="card"><h3>Situs rujukan</h3><p class="mut" style="margin-top:0">Nomor fatwa IslamQA (islamqa.info/id) yang dipakai: 9036, 21364, 22888, 36442, 38023, 49020, 49706, 49793, 66293, 106528, 148039, 250660.</p><p class="mut" style="margin-bottom:0">Ketetapan BAZNAS 1447 H/2026 (SK Ketua BAZNAS No. 14 Tahun 2026) dicantumkan sebagai pendapat lain. Awal Ramadan dan hari raya mengikuti keputusan MUI melalui sidang isbat (Fatwa MUI No. 2 Tahun 2004).</p></div>
  <div class="card note"><h3>Catatan penting</h3><p style="margin:0">Nomor hadits dan fatwa mengikuti nukilan sumber di atas. Isi aplikasi ini belum ditinjau ustadz, jadi periksa kembali ke kitab aslinya dan tanyakan kepada ulama yang terpercaya sebelum dijadikan pegangan.</p></div>
 </section>
+<section id="donasi" class="tab">
+ <h2>Donasi seikhlasnya</h2>
+ <div class="card note"><p style="margin-top:0">Aplikasi ini gratis untuk semua. Jika bermanfaat dan Anda berkenan, silakan berdonasi seikhlasnya untuk membantu biaya pengembangan dan operasional aplikasi. Jazakumullahu khairan, semoga Allah subhanahu wa ta’ala membalas dengan kebaikan.</p>
+  <div class="ar2" lang="ar">مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ</div>
+  <p style="margin:.3rem 0">Nabi ﷺ bersabda: “Sedekah tidak akan mengurangi harta.” <b>(HR Muslim)</b></p>
+  <details class="src"><summary>Sumber</summary><p>HR Muslim no. 2588 dari Abu Hurairah. Periksa ke kitab aslinya.</p></details></div>
+ <div class="card"><h3>Donasi lewat DANA</h3><div class="big" id="dnm" style="font-size:1.8rem"></div><div class="mut" id="dan"></div>
+  <div class="row" style="margin-top:10px"><button class="btn solid" id="dcp">Salin nomor</button></div><p class="mut" id="dcm" style="margin:8px 0 0"></p></div>
+ <div class="card"><h3>Konfirmasi donasi</h3><p class="mut" style="margin-top:0">Pilih nominal saran atau isi sendiri. Tidak ada batas minimum; seikhlasnya.</p>
+  <div class="chp" id="dch"></div>
+  <label for="dnn">Nominal (Rp), boleh dikosongkan</label><input id="dnn" type="number" min="0" inputmode="numeric">
+  <label for="dna">Nama (boleh dikosongkan)</label><input id="dna" autocomplete="name">
+  <div class="row" style="margin-top:10px"><button class="btn solid" id="dwa">Konfirmasi lewat WhatsApp</button></div><p class="mut" id="dwm" role="status" style="margin:8px 0 0"></p></div>
+ <div class="card"><p style="margin:0">Donasi bersifat sukarela dan semua fitur aplikasi tetap bisa dipakai tanpa donasi. Donasi ini <b>bukan zakat</b> dan tidak menggantikan zakat atau fidyah; tunaikan zakat dan fidyah lewat lembaga resmi di menu Zakat dan Fidyah.</p></div>
+</section>
 <section id="panduanapp" class="tab">
  <h2>Panduan aplikasi</h2>
  <div class="card"><div class="lbl">Versi aplikasi</div><div class="big" id="av" style="font-size:1.8rem"></div>
-  <div class="row" style="margin-top:10px"><button class="btn" id="upd">Periksa pembaruan</button></div><p class="mut" id="updm" style="margin:8px 0 0">Panduan di halaman ini ikut diperbarui bersama versi HTML terbaru.</p></div>
+  <div class="row" style="margin-top:10px"><button class="btn" id="upd">Periksa pembaruan</button></div><p class="mut" id="updm" style="margin:8px 0 0">Panduan di halaman ini ikut diperbarui bersama versi terbaru aplikasi.</p></div>
  <div class="card"><h3>Cara memakai</h3><ol style="margin:.3rem 0;padding-left:1.2rem;line-height:1.7">
   <li>Pilih menu pada grid di bagian atas. Setelah masuk ke sebuah menu, ketuk bar “☰ Menu” untuk kembali.</li>
   <li>Ketuk tombol <b>Sumber</b> untuk melihat dalil, perawi, dan rujukan.</li>
@@ -302,15 +324,18 @@ nav.mg button:last-child:nth-child(3n+1){grid-column:1/-1;flex-direction:row;jus
 const $=s=>document.querySelector(s),rp=n=>'Rp'+Math.round(n||0).toLocaleString('id-ID'),v=id=>+$(id).value||0;
 const fd=(d,o)=>d.toLocaleDateString('id-ID',o||{weekday:'long',day:'numeric',month:'long',year:'numeric'}).replace('Minggu','Ahad').replace(/\bMin\b/,'Ahd');
 /* Isi C.start dan C.eid (format YYYY-MM-DD) setelah ada keputusan MUI/sidang isbat; src = keterangan sumber. */
-/* Versi: ubah APP.v dan tambah entri RIWAYAT setiap kali HTML diperbarui; Panduan Aplikasi ikut berubah otomatis. */
-const APP={v:'3.1.0',t:'Desember 2026'};
-const RIWAYAT=[['3.1.0','Desember 2026',['Loading dengan garis progres dan persen 0–100%','Halaman Panduan Aplikasi dan riwayat pembaruan','Teks berjalan memakai “Allah subhanahu wa ta’ala”']],['3.0.0','Desember 2026',['Menu Zakat dan Fidyah dikoreksi dengan rujukan ulama salaf','Tombol Sumber, halaman Rujukan, dan label derajat hadits','Tanya Jawab, Qiyam, Idulfitri, Hadits Lemah, Tilawah, dan Sedekah','Waktu lima salat dan pengingat']],['2.0.0','Desember 2026',['Menu grid 3 kolom dan pelacak qadha baru','Teks berjalan, dalil, tentang kami, kritik saran, dan PWA']],['1.0.0','Desember 2026',['Rilis awal: puasa sunnah, imsakiyah, zakat, dan fidyah']]];
+/* Versi: ubah APP.v dan tambah entri RIWAYAT setiap kali aplikasi diperbarui; Panduan Aplikasi ikut berubah otomatis. */
+const APP={v:'3.2.0',t:'Desember 2026'};
+/* Donasi: ubah nomor DANA di sini; isi an (atas nama) jika ingin ditampilkan. */
+const DONASI={dana:'085263700456',an:'',saran:[10000,25000,50000,100000]};
+const RIWAYAT=[['3.2.0','Desember 2026',['Hitung mundur menuju Ramadhan di paling atas Beranda','Menu Donasi seikhlasnya lewat DANA','Penyesuaian teks Panduan Aplikasi']],['3.1.0','Desember 2026',['Loading dengan garis progres dan persen 0–100%','Halaman Panduan Aplikasi dan riwayat pembaruan','Teks berjalan memakai “Allah subhanahu wa ta’ala”']],['3.0.0','Desember 2026',['Menu Zakat dan Fidyah dikoreksi dengan rujukan ulama salaf','Tombol Sumber, halaman Rujukan, dan label derajat hadits','Tanya Jawab, Qiyam, Idulfitri, Hadits Lemah, Tilawah, dan Sedekah','Waktu lima salat dan pengingat']],['2.0.0','Desember 2026',['Menu grid 3 kolom dan pelacak qadha baru','Teks berjalan, dalil, tentang kami, kritik saran, dan PWA']],['1.0.0','Desember 2026',['Rilis awal: puasa sunnah, imsakiyah, zakat, dan fidyah']]];
 const PANDUAN={beranda:'Hitung mundur menuju Ramadan, waktu imsak, Subuh, dan Magrib hari ini, dalil puasa, serta catatan penetapan awal Ramadan menurut keputusan MUI.',
 panduan:'Hukum, syarat, rukun, niat, sahur dan berbuka, pembatal puasa, serta keringanan bagi yang berudzur.',
 fikih:'Jawaban singkat atas pertanyaan fikih puasa (suntik, bekam, obat tetes, dan lainnya), lengkap dengan sumber dan tanda khilaf.',
 jadwal:'Jadwal imsakiyah 30 hari dan waktu lima salat untuk kota pilihan Anda, serta pengingat imsak, Subuh, dan Magrib.',
 sunnah:'Daftar puasa sunnah (Senin Kamis, Ayyamul Bidh, Daud, Arafah, Asyura, Syawal, Sya’ban) beserta dalil dan tanggal berikutnya.',
 zakat:'Hitung zakat fitrah (makanan pokok), zakat mal, dan zakat penghasilan, serta daftar lembaga penyaluran.',
+donasi:'Donasi seikhlasnya lewat DANA untuk membantu pengembangan aplikasi. Bersifat sukarela, bukan zakat, dan semua fitur tetap gratis.',
 fidyah:'Hitung fidyah dalam bentuk makanan dan pendapat lain dengan uang, serta lembaga penyaluran.',
 qadha:'Catat jumlah utang puasa; setiap kali dibayar, sisanya berkurang otomatis dan riwayatnya tersimpan.',
 qiyam:'Tarawih, Lailatul Qadar, doa malam Lailatul Qadar, menghidupkan sepuluh malam terakhir, dan i’tikaf.',
@@ -341,7 +366,7 @@ const startD=()=>new Date((C.start||C.est)+'T00:00');
 /* Beranda */
 function beranda(){const t=today(),s=startD(),n=Math.round((s-t)/864e5),k=hj(t);
 $('#hj').textContent=fd(t)+' · '+k.day+' '+BLN[k.month-1]+' '+k.year+' H';
-let big,sub;if(n>0){big=n+' hari';sub='menuju 1 Ramadan 1448 H'}else if(n>-30){big='Hari ke-'+(1-n);sub='Ramadan 1448 H'}else{big='Semoga diterima';sub='Ramadan 1448 H telah usai'}
+let big,sub;if(n>0){big=n+' hari';sub='menuju Ramadhan 1448 H'}else if(n>-30){big='Hari ke-'+(1-n);sub='Ramadhan 1448 H'}else{big='Semoga diterima';sub='Ramadhan 1448 H telah usai'}
 $('#hs').textContent=C.start?'Ditetapkan':'Perkiraan hisab';$('#hb').textContent=big;$('#hsub').textContent=sub;
 const w=waktu(t,me);$('#s1').textContent=hm(w.subuh-10/60);$('#s2').textContent=hm(w.subuh);$('#s3').textContent=hm(w.magrib);$('#hl').textContent='Waktu hari ini untuk '+me[0]+'. Ganti kota di menu Jadwal.';
 $('#st').textContent=(C.start?'Awal Ramadan: '+fd(s)+(C.src?' ('+C.src+')':'')+'. ':'Awal Ramadan: menunggu keputusan MUI. Tanggal di atas masih perkiraan ('+fd(s,{day:'numeric',month:'long',year:'numeric'})+'). ')+(C.eid?'Idulfitri: '+fd(new Date(C.eid+'T00:00'))+'.':'Idulfitri: menunggu keputusan MUI.');}
@@ -416,6 +441,14 @@ window.open('https://wa.me/6285263700456?text='+encodeURIComponent("Assalamu'ala
 let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('#pwa').hidden=false});
 $('#pwa').onclick=()=>{if(dp){dp.prompt();dp=null;$('#pwa').hidden=true}};
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+/* Donasi */
+(function(){const d=DONASI;$('#dnm').textContent=d.dana.replace(/(\d{4})(\d{4})(\d+)/,'$1-$2-$3');$('#dan').textContent=d.an?'DANA a.n. '+d.an:'DANA';
+$('#dch').innerHTML=d.saran.map(n=>'<button class="btn" data-n="'+n+'">'+rp(n)+'</button>').join('');
+$('#dch').onclick=e=>{const n=e.target.dataset.n;if(n)$('#dnn').value=n};
+$('#dcp').onclick=()=>{const ok=()=>{$('#dcm').textContent='Nomor DANA disalin: '+d.dana};
+(navigator.clipboard?navigator.clipboard.writeText(d.dana).then(ok):Promise.reject()).catch(()=>{const a=document.createElement('textarea');a.value=d.dana;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){$('#dcm').textContent='Salin manual: '+d.dana}a.remove()})};
+$('#dwa').onclick=()=>{const n=v('#dnn'),nm=$('#dna').value.trim()||'hamba Allah',t="Assalamu'alaikum IZUHA COMPANY TEAM.\nSaya "+nm+' telah berdonasi '+(n>0?'sebesar '+rp(n):'seikhlasnya')+' untuk IZH-RAMADHAN lewat DANA. Mohon dikonfirmasi. Jazakumullahu khairan.';
+$('#dwm').textContent='Membuka WhatsApp...';window.open('https://wa.me/'+(d.dana.replace(/^0/,'62'))+'?text='+encodeURIComponent(t),'_blank','noopener')}})();
 /* Panduan aplikasi dan pembaruan */
 function pa(){[...document.querySelectorAll('nav.mg button')].filter(b=>b.dataset.t!='panduanapp').forEach(()=>0);
 $('#pam').innerHTML=[...document.querySelectorAll('nav.mg button')].filter(b=>b.dataset.t!='panduanapp').map(b=>{const k=b.dataset.t,d=PANDUAN[k];if(!d)console.warn('Panduan aplikasi belum ada untuk menu:',k);
