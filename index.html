@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>IZH-RAMADHAN</title>
+<meta name="theme-color" content="#0a4f2d">
+<meta name="description" content="IZH-RAMADHAN: panduan puasa, jadwal imsakiyah, puasa sunnah, zakat, fidyah, dan pelacak qadha.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f2f8e8;--card:#fff;--ink:#0f2a1a;--mut:#5a6f61;--pri:#0a6b3d;--pri2:#0a4f2d;--yel:#f3c623;--ln:#dbe8d3;--soft:#eaf5df}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif}
+h1,h2,h3{font-weight:800;margin:0 0 .5rem;line-height:1.2}h2{font-size:1.3rem}h3{font-size:1.05rem}
+header{display:flex;align-items:center;gap:12px;color:#fff;padding:calc(16px + env(safe-area-inset-top,0px)) 18px 26px;background:linear-gradient(135deg,#0a4f2d,#1f8a3d 62%,#a3c93a);border-radius:0 0 28px 28px}
+header h1{font-size:1.2rem;margin:0;letter-spacing:.05em}header #hj{font-size:.85rem;opacity:.92}
+.lg{width:48px;height:48px;flex:none;border-radius:50%;box-shadow:0 0 0 3px var(--yel);margin:3px}
+main{max-width:640px;margin:auto;padding:4px 16px 32px}
+.card{background:var(--card);border-radius:18px;padding:16px;margin:0 0 12px;box-shadow:0 2px 12px rgba(10,80,47,.09)}
+.mut{color:var(--mut);font-size:.9rem}.lbl{color:var(--mut);font-weight:600;font-size:.9rem}
+.big{font-weight:800;font-size:2.4rem;line-height:1.1;color:var(--pri2)}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.st{text-align:center;padding:12px 4px;margin:0}.st b{display:block;font-size:1.5rem;font-weight:800;color:var(--pri)}.st span{font-size:.8rem;color:var(--mut)}
+.qg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.qa{border:0;background:var(--soft);font:700 .8rem Nunito,system-ui,sans-serif;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 2px;border-radius:14px}
+.qa i{font-style:normal;width:42px;height:42px;border-radius:50%;background:var(--pri);display:grid;place-items:center;font-size:1.2rem;box-shadow:inset 0 -3px 0 var(--yel)}
+.note{border-left:5px solid var(--yel)}
+label{display:block;margin:10px 0 4px;font-weight:700;font-size:.95rem}
+input,select{width:100%;padding:11px;border:1px solid var(--ln);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit}
+.res{background:var(--soft);border-radius:14px;padding:12px;margin-top:12px}
+.res b{display:block;font-size:1.6rem;font-weight:800;color:var(--pri2)}
+.btn{display:inline-block;padding:9px 14px;border-radius:999px;border:2px solid var(--pri);color:var(--pri);text-decoration:none;font:700 .9rem Nunito,system-ui,sans-serif;background:transparent;cursor:pointer}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td{padding:7px 6px;text-align:left;border-bottom:1px solid var(--ln)}
+tr.now td{background:#fff6cc;font-weight:800}
+.sc{max-height:420px;overflow:auto}
+.tab{display:none}.tab.on{display:block}
+details{margin:0 0 12px}summary{cursor:pointer;font-weight:800}
+.nx{color:#8a5a00;font-weight:800;font-size:.92rem}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+#sp{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;background:linear-gradient(180deg,#06472a 0%,#1b8340 55%,#a9c93a 100%);transition:opacity .5s}
+#sp.out{opacity:0;pointer-events:none}
+.ring{width:150px;height:150px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.28))}
+.ring .spin{animation:rot 2.2s linear infinite;transform-origin:75px 75px}
+@keyframes rot{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.ring .spin{animation:none}}
+#sp h1{font-size:1.9rem;letter-spacing:.06em;margin:26px 0 4px}
+#sp .sub{letter-spacing:.35em;font-size:.8rem;opacity:.92;margin-bottom:26px}
+#sp .stt{font-weight:700;min-height:1.6em;padding:0 16px}
+.mq{overflow:hidden;white-space:nowrap;margin:12px 14px 0;border-radius:999px;background:#fff6cc;color:var(--pri2);font-weight:700;padding:7px 0;box-shadow:inset 0 0 0 2px var(--yel)}
+.mqt{display:inline-block;padding-left:100%;animation:mq 46s linear infinite}
+@keyframes mq{to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.mqt{animation:none;padding:0 14px;white-space:normal}.mq{white-space:normal;text-align:center}}
+[hidden]{display:none!important}
+textarea{width:100%;padding:11px;border:1px solid var(--ln);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;resize:vertical}
+.ar{font:1.55rem/2.2 "Noto Naskh Arabic","Amiri","Traditional Arabic",serif;direction:rtl;text-align:right;color:var(--pri2);margin:0 0 6px}
+.dalil{background:linear-gradient(135deg,#fffbe0,#eef8dc);border-left:5px solid var(--yel)}
+.dalil p{margin:.4rem 0}
+.bar{height:12px;border-radius:99px;background:var(--soft);overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pri),var(--yel));transition:width .4s}
+.pn p,.pn li{margin:.35rem 0}.pn ul{padding-left:1.2rem;margin:.3rem 0}
+.ar2{font:1.25rem/2 "Noto Naskh Arabic","Amiri",serif;direction:rtl;text-align:right;margin:.2rem 0}
+footer{text-align:center;padding:6px 16px 30px;color:var(--mut);font-size:.9rem}
+footer a{color:var(--pri);font-weight:800;text-decoration:none}
+nav.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px 14px 6px;max-width:640px;margin:auto}
+nav.mg button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px 10px;border:0;border-radius:16px;background:#fff;color:var(--ink);font:700 .85rem Nunito,system-ui,sans-serif;box-shadow:0 2px 10px rgba(10,80,47,.1);cursor:pointer}
+nav.mg i{width:44px;height:44px;border-radius:14px;background:var(--soft);color:var(--pri);display:grid;place-items:center}
+nav.mg svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav.mg button.on{background:var(--pri);color:#fff;box-shadow:inset 0 -3px 0 var(--yel),0 2px 10px rgba(10,80,47,.2)}
+nav.mg button.on i{background:rgba(255,255,255,.16);color:var(--yel)}
+.btn.solid{background:var(--pri);color:#fff}.btn:disabled{opacity:.45;cursor:default}
+.lr{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--ln);font-size:.92rem}
+body:not(.sub) .mt{display:none}body.c nav.mg{display:none}
+.mt{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:6px;width:calc(100% - 28px);max-width:612px;margin:10px auto 0;padding:11px 16px;border:0;border-radius:14px;background:var(--pri);color:#fff;font:700 .95rem Nunito,system-ui,sans-serif;box-shadow:0 3px 10px rgba(10,80,47,.25);cursor:pointer}
+.mt b{color:var(--yel)}main{scroll-margin-top:60px}
+.tg{display:inline-block;padding:1px 9px;border-radius:99px;font-size:.72rem;font-weight:800;margin-left:8px;vertical-align:middle}
+.sh{background:#d9f2dc;color:#0a4f2d}.hs{background:#e6f0cf;color:#2d5a10}.dh{background:#ffe0d6;color:#8a2a10}.kh{background:#fff1c2;color:#7a5400}
+details.src{margin:8px 0 0;font-size:.86rem}details.src summary{font-weight:700;color:var(--pri)}details.src p{margin:.4rem 0;color:var(--mut)}
+details.card>p{margin:.5rem 0}
+.fv{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center}.fv b{display:block;font-weight:800;color:var(--pri)}.fv span{font-size:.72rem;color:var(--mut)}
+.jz{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.jz button{padding:9px 0;border-radius:10px;border:1px solid var(--ln);background:#fff;color:var(--ink);font:700 .85rem Nunito,system-ui,sans-serif;cursor:pointer}.jz button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.pb{width:min(260px,70vw);height:10px;border-radius:99px;background:rgba(255,255,255,.3);overflow:hidden;margin:16px auto 8px}
+.pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f3c623,#fff);border-radius:99px}
+.pct{font-weight:800;font-size:1.5rem;font-variant-numeric:tabular-nums}
+nav.mg button:last-child:nth-child(3n+1){grid-column:1/-1;flex-direction:row;justify-content:center;gap:12px}
+.toast{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;max-width:480px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--pri2);color:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.toast .btn{background:#fff;border-color:#fff}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4cc46a"/><stop offset="1" stop-color="#05502f"/></linearGradient></defs>
+<symbol id="logo" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="url(#lgd)"/><g fill="#fff"><path d="M33 58a17 17 0 0 1 34 0z"/><rect x="49" y="32" width="2" height="9"/><path d="M50 20a5.5 5.5 0 1 0 4 9a4.4 4.4 0 1 1-4-9z"/><rect x="22" y="42" width="6" height="20"/><path d="M22 42l3-9 3 9z"/><rect x="72" y="42" width="6" height="20"/><path d="M72 42l3-9 3 9z"/><rect x="20" y="58" width="60" height="6" rx="1.5"/></g><path d="M46 58v-6a4 4 0 0 1 8 0v6z" fill="#17703d"/><text x="50" y="84" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="Nunito,system-ui,sans-serif">IZH</text></symbol></svg>
+<div id="sp"><svg class="ring" viewBox="0 0 150 150"><circle cx="75" cy="75" r="73" fill="#fff"/><g class="spin" fill="none" stroke-width="14"><circle cx="75" cy="75" r="60" stroke="#7be08b" stroke-dasharray="112 265"/><circle cx="75" cy="75" r="60" stroke="#2fa84f" stroke-dasharray="112 265" transform="rotate(120 75 75)"/><circle cx="75" cy="75" r="60" stroke="#0a5c36" stroke-dasharray="112 265" transform="rotate(240 75 75)"/></g><use href="#logo" x="25" y="25" width="100" height="100"/></svg>
+<h1>IZH-RAMADHAN</h1><div class="sub">TEMAN PUASA &amp; ZAKAT</div><div class="stt" id="stt" role="status"></div><div class="pb" id="spb" role="progressbar" aria-label="Memuat aplikasi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="pbi"></i></div><div class="pct" id="pct">0%</div></div>
+<header><svg class="lg"><use href="#logo"/></svg><div><h1>IZH-RAMADHAN</h1><div id="hj"></div></div></header>
+<div class="mq" role="marquee" aria-label="Selamat datang di IZH-RAMADHAN"><span class="mqt">Selamat datang di IZH-RAMADHAN ✦ Marhaban ya Ramadhan, semoga Allah subhanahu wa ta’ala menerima puasa dan amal ibadah kita ✦ Semoga bulan penuh berkah ini membawa ampunan, ketenangan, dan kebaikan bagi keluarga kita ✦ Barakallahu fiikum, jazakumullahu khairan atas kunjungan Anda ✦ Mari perbanyak sedekah, doa, dan tilawah Al-Qur’an</span></div>
+<button class="mt" id="mt" aria-label="Buka atau tutup menu">☰ Menu · <b id="mtt">Beranda</b></button>
+<nav class="mg" aria-label="Menu utama"><button data-t="beranda" class="on"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></i>Beranda</button><button data-t="panduan"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5c3-1.5 6-1.5 10 1 4-2.5 7-2.5 10-1v14c-3-1.5-6-1.5-10 1-4-2.5-7-2.5-10-1z"/><path d="M12 6v14"/></svg></i>Panduan</button><button data-t="fikih"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17v.01"/></svg></i>Tanya Jawab</button><button data-t="jadwal"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i>Jadwal</button><button data-t="sunnah"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/><path d="M17 3v4M15 5h4"/></svg></i>Sunnah</button><button data-t="zakat"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.2C14 8.2 13.1 7.7 12 7.7c-1.5 0-2.6.8-2.6 2 0 3 5.2 1.7 5.2 4.6 0 1.2-1.1 2-2.6 2-1.2 0-2.2-.6-2.7-1.6M12 5.8v1.9M12 16.3v1.9"/></svg></i>Zakat</button><button data-t="fidyah"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-9-9.5C1.6 6.5 5 4 8 5.5c1.8.9 3 2.5 4 3.5 1-1 2.2-2.6 4-3.5 3-1.5 6.4 1 5 5C19 15.5 12 20 12 20z"/></svg></i>Fidyah</button><button data-t="qadha"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></i>Qadha</button><button data-t="qiyam"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.4 5 5.6.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.6-.8z"/></svg></i>Qiyam</button><button data-t="idulfitri"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M7.5 8a2.5 2.5 0 1 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 1 1 0 5"/></svg></i>Idulfitri</button><button data-t="lemah"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></svg></i>Hadits Lemah</button><button data-t="tilawah"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3z"/><path d="M5 18a3 3 0 0 1 3-3h11M9 7h6"/></svg></i>Tilawah</button><button data-t="rujukan"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="M16.5 5.5l3.8 1-3.6 14.2-3.8-1z"/></svg></i>Rujukan</button><button data-t="tentang"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></i>Tentang</button><button data-t="saran"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.5A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg></i>Kritik Saran</button><button data-t="panduanapp"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></i>Panduan Aplikasi</button></nav>
+<main>
+
+<section id="beranda" class="tab on">
+ <div class="card dalil"><div class="ar" lang="ar">يَا أَيُّهَا الَّذِينَ آمَنُوا كُتِبَ عَلَيْكُمُ الصِّيَامُ كَمَا كُتِبَ عَلَى الَّذِينَ مِنْ قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُونَ</div>
+  <p>“Wahai orang-orang yang beriman! Diwajibkan atas kamu berpuasa sebagaimana diwajibkan atas orang-orang sebelum kamu agar kamu bertakwa.” <b>(QS Al-Baqarah: 183)</b></p>
+  <div class="ar2" lang="ar">مَنْ صَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ</div>
+  <p class="mut" style="margin-bottom:0">Nabi ﷺ bersabda: “Barangsiapa berpuasa Ramadan karena iman dan mengharap pahala dari Allah, diampuni dosanya yang telah lalu.” <b>(HR Bukhari dan Muslim)</b></p></div>
+ <div class="card"><div class="lbl" id="hs"></div><div class="big" id="hb"></div><div class="mut" id="hsub"></div></div>
+ <div class="tri"><div class="card st"><b id="s1"></b><span>Imsak</span></div><div class="card st"><b id="s2"></b><span>Subuh</span></div><div class="card st"><b id="s3"></b><span>Magrib</span></div></div>
+ <p class="mut" id="hl" style="margin:0 0 12px"></p>
+ <div class="card note"><h3>Penetapan awal puasa dan hari raya</h3>
+  <p style="margin:0">Awal Ramadan dan Idulfitri mengikuti keputusan MUI yang disampaikan melalui sidang isbat bersama pemerintah (Fatwa MUI No. 2 Tahun 2004), bukan penetapan perorangan atau organisasi tertentu.</p>
+  <p class="mut" id="st" style="margin:.6rem 0 0"></p></div>
+ <div class="card"><h3>Puasa sunnah terdekat</h3><div id="soon"></div></div>
+ <div class="card"><h3>Larangan berpuasa</h3><p class="mut" style="margin:0">Haram berpuasa pada 1 Syawal (Idulfitri), 10 Dzulhijjah (Iduladha), dan hari tasyrik 11–13 Dzulhijjah (HR Muslim).</p></div>
+</section>
+
+<section id="jadwal" class="tab">
+ <h2>Jadwal imsakiyah</h2>
+ <div class="card"><label for="kota">Kota</label><select id="kota"></select>
+  <div class="row" style="margin-top:8px"><button class="btn" id="gps">Gunakan lokasi saya</button></div>
+  <div class="res"><span class="mut">Batas sahur: masuk waktu Subuh hari ini</span><b id="sb"></b><span class="mut" id="sbm"></span></div></div>
+ <div class="card"><h3>Waktu salat hari ini</h3><div class="fv" id="fv"></div>
+  <label style="display:flex;gap:8px;align-items:center;font-weight:600;margin-top:12px"><input id="rm" type="checkbox" style="width:auto"> Ingatkan imsak, Subuh, dan Magrib</label>
+  <p class="mut" id="rmm" style="margin:6px 0 0">Pengingat hanya berbunyi saat aplikasi sedang terbuka dan jam perangkat sesuai zona waktu kota.</p></div>
+ <div class="card"><div class="mut" id="jt" style="margin-bottom:8px"></div><div class="sc"><table><thead><tr><th>Ramadan</th><th>Tanggal</th><th>Imsak</th><th>Subuh</th><th>Magrib</th></tr></thead><tbody id="tb"></tbody></table></div>
+ <p class="mut">Dihitung dengan sudut Subuh 20° dan ihtiyat 2 menit (acuan Kemenag), imsak 10 menit sebelum Subuh. Bisa berbeda 1–2 menit; ikuti jadwal resmi setempat bila ada.</p></div>
+</section>
+
+<section id="sunnah" class="tab">
+ <h2>Puasa sunnah</h2>
+ <div class="card"><label for="off">Koreksi tanggal Hijriah (hari)</label><select id="off"><option value="-1">−1</option><option value="0" selected>0</option><option value="1">+1</option></select>
+ <p class="mut" style="margin:6px 0 0">Tanggal Hijriah mengikuti perhitungan Umm al-Qura. Sesuaikan jika penetapan di Indonesia berbeda sehari.</p></div>
+ <div id="sl"></div>
+ <p class="mut">Riwayat disarikan; periksa kembali teks dan derajat haditsnya di kitab Shahih Bukhari dan Shahih Muslim.</p>
+</section>
+
+<section id="zakat" class="tab">
+ <h2>Zakat</h2>
+ <details open class="card"><summary>Zakat fitrah</summary>
+  <p>Zakat fitrah ditunaikan berupa <b>makanan pokok</b> sebanyak satu sha’ per jiwa: kurma, gandum, atau makanan pokok negeri setempat seperti beras.</p>
+  <label for="zj">Jumlah jiwa</label><input id="zj" type="number" min="1" value="1" inputmode="numeric">
+  <label for="zk">Ukuran 1 sha’ (ulama berbeda dalam memperkirakan beratnya)</label><select id="zk"><option value="3">±3 kg (Ibnu Baz, Lajnah Daimah)</option><option value="2.1">±2,1 kg beras (Ibnu Utsaimin)</option><option value="2.5">2,5 kg (acuan umum/BAZNAS)</option></select>
+  <div class="res"><b id="zr"></b><span class="mut" id="zb"></span></div>
+  <p class="mut">Batas akhir penunaian adalah sebelum salat Id; setelah itu menjadi sedekah biasa (HR Abu Dawud). Disalurkan kepada fakir miskin, bukan untuk pembangunan masjid atau proyek sosial.</p>
+  <details class="src"><summary>Sumber</summary><p>HR Bukhari (1504) dan Muslim (984) dari Ibnu Umar: satu sha’ kurma atau gandum. Ibnu Baz (Majmu’ Fatawa 14/200) dan Ibnu Utsaimin (Majmu’ Fatawa wa Rasail 18/237): wajib berupa makanan, tidak sah dengan uang. Perkiraan sha’: Ibnu Baz dan Lajnah Daimah (9/371) sekitar 3 kg; Ibnu Utsaimin sekitar 2,1 kg beras (Fatawa az-Zakat hlm. 274–276). Waktu: IslamQA no. 22888. Penerima: Fatawa Lajnah Daimah 9/369–370. Lihat juga IslamQA no. 49793 dan 66293.</p></details>
+  <details class="src"><summary>Pendapat lain: membayar dengan uang</summary><p>Sebagian fuqaha membolehkan uang dan inilah yang dipakai BAZNAS (Rp50.000 per jiwa, 1447 H/2026). Ulama yang dirujuk di atas tidak membolehkannya. Jika ingin mengambil pendapat ini, tanyakan dahulu kepada ustadz setempat.</p>
+  <label for="zn">Nilai per jiwa (Rp)</label><input id="zn" type="number" min="0" inputmode="numeric"><div class="res"><b id="zr2"></b></div></details></details>
+ <details class="card"><summary>Zakat mal (harta)</summary>
+  <p class="mut">Nisab 85 gram emas murni (24 karat), kadar 2,5%, dan harta dimiliki satu tahun Hijriah (haul).</p>
+  <label for="eg">Harga emas murni 24 karat per gram (Rp)</label><input id="eg" type="number" min="0" inputmode="numeric" placeholder="Isi harga hari ini">
+  <label for="m1">Tabungan, kas, dan investasi (Rp)</label><input id="m1" type="number" min="0" inputmode="numeric">
+  <label for="m2">Emas dan perak yang disimpan (Rp)</label><input id="m2" type="number" min="0" inputmode="numeric">
+  <label for="m3">Barang dagangan (Rp)</label><input id="m3" type="number" min="0" inputmode="numeric">
+  <label for="m4">Piutang yang pasti tertagih (Rp)</label><input id="m4" type="number" min="0" inputmode="numeric">
+  <label for="m5">Utang jatuh tempo (Rp)</label><input id="m5" type="number" min="0" inputmode="numeric">
+  <label><input id="hl2" type="checkbox" style="width:auto"> Harta sudah dimiliki satu tahun Hijriah (haul)</label>
+  <div class="res"><b id="mr"></b><span class="mut" id="mb"></span></div>
+  <details class="src"><summary>Sumber</summary><p>Kaidah zakat emas dan perak (nisab 85 gram emas, 2,5%, haul). Aplikasi memakai emas murni 24 karat sebagai acuan; BAZNAS memakai harga 14 karat untuk nisabnya. Ibnu Baz memasukkan gaji dan tabungan ke dalam zakat emas dan perak dengan syarat nisab dan haul. Periksa ke karya beliau atau tanyakan ustadz.</p></details></details>
+ <details class="card"><summary>Zakat penghasilan <span class="tg kh">Ada khilaf</span></summary>
+  <p class="mut">BAZNAS menetapkan zakat penghasilan 2,5% bila penghasilan sebulan mencapai nisab. Syaikh Ibnu Baz tidak menetapkan zakat profesi tersendiri, melainkan memasukkan gaji ke zakat emas dan perak (nisab 85 gram dan haul), sehingga hitungannya memakai kartu Zakat mal di atas. Ikuti arahan ustadz Anda.</p>
+  <label for="pg">Hitung menurut acuan BAZNAS: penghasilan bruto per bulan (Rp)</label><input id="pg" type="number" min="0" inputmode="numeric">
+  <div class="res"><b id="pr"></b><span class="mut" id="pb"></span></div>
+  <details class="src"><summary>Sumber</summary><p>Nisab BAZNAS 2026: Rp7.640.144 per bulan (Rp91.681.728 per tahun). Pendapat Ibnu Baz dinukil dalam kajian UIN Sunan Kalijaga (eprint 76235); rujuk langsung ke karya beliau.</p></details></details>
+ <div class="card"><h3>Salurkan zakat</h3><div id="lz1"></div></div>
+</section>
+
+<section id="fidyah" class="tab">
+ <h2>Fidyah</h2>
+ <div class="card"><p style="margin-top:0">Fidyah bagi yang tidak mampu berpuasa dan tidak bisa mengqadha, misalnya lansia atau orang sakit menahun yang kecil harapan sembuhnya: memberi makan satu orang miskin untuk setiap hari yang ditinggalkan (QS Al-Baqarah: 184). Untuk hamil atau menyusui, ulama berbeda pendapat; tanyakan kepada ustadz.</p>
+  <label for="fh">Jumlah hari puasa yang ditinggalkan</label><input id="fh" type="number" min="1" value="1" inputmode="numeric">
+  <label for="fk">Ukuran makanan per hari</label><select id="fk"><option value="1.5">½ sha’ ≈ 1,5 kg (dikutip dari Ibnu Baz, Lajnah Daimah)</option><option value="0.75">1 mud ≈ 0,75 kg (Syafi’i, Maliki)</option></select>
+  <div class="res"><b id="fr"></b><span class="mut" id="fb"></span></div>
+  <details class="src"><summary>Sumber</summary><p>QS Al-Baqarah: 184. Ukuran fidyah diperselisihkan; ringkasan di atas dikutip dari pembahasan ukuran fidyah menurut mazhab dan fatwa Ibnu Baz serta Lajnah Daimah, dan perlu diperiksa ke fatwa aslinya. An-Nawawi (al-Majmu’) menegaskan fidyah berupa makanan.</p></details>
+  <details class="src"><summary>Pendapat lain: dengan uang</summary><p>Mazhab Hanafi membolehkan nilai uang; BAZNAS menetapkan Rp65.000 per jiwa per hari (SK Ketua BAZNAS No. 14 Tahun 2026).</p>
+  <label for="fn">Nilai per hari (Rp)</label><input id="fn" type="number" min="0" inputmode="numeric"><div class="res"><b id="fr2"></b></div></details></div>
+ <div class="card"><h3>Salurkan fidyah</h3><div id="lz2"></div></div>
+</section>
+<section id="panduan" class="tab pn">
+ <h2>Panduan puasa Ramadan</h2>
+ <details open class="card"><summary>Hukum, syarat wajib, dan rukun</summary>
+  <p>Puasa Ramadan adalah salah satu rukun Islam dan hukumnya wajib (QS Al-Baqarah: 183 dan 185).</p>
+  <p><b>Syarat wajib:</b></p><ul><li>Beragama Islam, baligh, dan berakal</li><li>Mampu berpuasa dan tidak sedang haid atau nifas</li><li>Mukim (tidak sedang bepergian jauh)</li></ul>
+  <p><b>Rukun:</b></p><ul><li>Niat pada malam hari sebelum Subuh</li><li>Menahan diri dari makan, minum, dan pembatal puasa sejak terbit fajar (Subuh) sampai Magrib</li></ul></details>
+ <details class="card"><summary>Niat puasa Ramadan</summary><p>Niat puasa Ramadan cukup di dalam hati pada malam hari, sebelum terbit fajar (Subuh). Tidak perlu dilafalkan.</p></details>
+ <details class="card"><summary>Sahur dan berbuka</summary>
+  <p><b>Sahur.</b> Nabi ﷺ bersabda: “Bersahurlah, karena dalam sahur ada keberkahan.” (HR Bukhari dan Muslim, dari Anas bin Malik). Akhirkan sahur, dan berhentilah saat masuk waktu Subuh.</p>
+  <p><b>Berbuka.</b> “Manusia akan senantiasa dalam kebaikan selama menyegerakan berbuka.” (HR Bukhari dan Muslim, dari Sahl bin Sa‘d). Berbuka dengan kurma atau air putih lebih utama.</p>
+  <p><b>Doa berbuka:</b></p><div class="ar2" lang="ar">ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ</div>
+  <p><i>Dzahabadh-dzama’u wabtallatil-‘urūqu wa tsabatal-ajru insyā’allāh.</i> “Telah hilang dahaga, urat-urat telah basah, dan pahala telah tetap, insya Allah.” (HR Abu Dawud, hasan)</p></details>
+ <details class="card"><summary>Yang membatalkan puasa</summary>
+  <ul><li>Makan dan minum dengan sengaja</li><li>Muntah dengan sengaja</li><li>Jimak di siang hari</li><li>Keluar mani dengan sengaja</li><li>Haid atau nifas, meski di akhir siang</li><li>Murtad (keluar dari Islam)</li></ul>
+  <p>Orang yang makan atau minum karena lupa tetap melanjutkan puasanya, sebab itu rezeki dari Allah (HR Bukhari dan Muslim, dari Abu Hurairah).</p></details>
+ <details class="card"><summary>Keringanan dan penggantinya</summary>
+  <ul><li><b>Sakit atau musafir:</b> boleh tidak berpuasa dan wajib mengqadha di hari lain (QS Al-Baqarah: 184).</li><li><b>Haid dan nifas:</b> tidak berpuasa dan wajib mengqadha.</li><li><b>Lansia atau sakit menahun yang kecil harapan sembuh:</b> membayar fidyah.</li><li><b>Hamil atau menyusui:</b> ulama berbeda pendapat tentang qadha dan fidyah; tanyakan kepada ustadz atau ulama setempat.</li></ul>
+  <div class="row" style="margin-top:8px"><button class="btn" data-go="qadha">Catat qadha</button><button class="btn" data-go="fidyah">Hitung fidyah</button></div></details>
+ <details class="card"><summary>Adab dan amalan di bulan Ramadan</summary>
+  <ul><li>Menjaga lisan dari dusta, ghibah, dan perkataan kotor (HR Bukhari)</li><li>Memperbanyak tilawah Al-Qur’an, doa, dan sedekah</li><li>Salat tarawih dan menghidupkan malam Ramadan (HR Bukhari dan Muslim)</li><li>Mencari Lailatul Qadar pada sepuluh malam terakhir</li></ul></details>
+ <p class="mut">Ringkasan ini untuk panduan umum; untuk kasus khusus tanyakan kepada ulama yang terpercaya.</p>
+</section>
+
+<section id="qadha" class="tab">
+ <h2>Bayar utang puasa (qadha)</h2>
+ <div class="card"><div class="lbl">Sisa utang puasa</div><div class="big" id="qs">0 hari</div>
+  <div class="bar" role="progressbar" aria-label="Progres qadha"><i id="qb"></i></div><div class="mut" id="qd"></div>
+  <div class="row" style="margin-top:12px"><button class="btn solid" id="qa1">✓ Sudah bayar 1 hari</button><button class="btn" id="qa2">Batalkan 1</button></div></div>
+ <div class="card"><label for="qt">Jumlah puasa yang harus dibayar (hari)</label><input id="qt" type="number" min="0" inputmode="numeric" placeholder="Contoh: 10">
+  <div class="row" style="margin-top:10px"><button class="btn" id="qsv">Simpan jumlah</button><button class="btn" id="qrs">Atur ulang</button></div>
+  <p class="mut" style="margin-bottom:0">Setiap selesai mengqadha satu hari, tekan “Sudah bayar 1 hari”; sisa utang otomatis berkurang (misalnya 10 menjadi 9). Data tersimpan hanya di perangkat ini. Usahakan qadha selesai sebelum Ramadan berikutnya. <a href="#" data-go="fidyah" style="color:var(--pri);font-weight:700">Hitung fidyah</a></p></div>
+ <div class="card"><h3>Riwayat pembayaran</h3><div id="ql"></div></div>
+</section>
+
+<section id="tentang" class="tab">
+ <h2>Tentang kami</h2>
+ <div class="card"><p style="margin-top:0">IZH-RAMADHAN adalah teman ibadah Ramadan yang ringkas: panduan puasa, jadwal imsakiyah, puasa sunnah, kalkulator zakat dan fidyah, serta pelacak qadha. Dikembangkan oleh IZUHA COMPANY TEAM dengan harapan bisa bermanfaat bagi umat.</p>
+  <p class="mut">Rujukan fikih mengacu pada hadits shahih dan fatwa ulama salaf kontemporer (Ibnu Baz, Ibnu Utsaimin, Lajnah Daimah) dengan tombol Sumber di tiap bahasan; ketetapan BAZNAS 2026 dicantumkan sebagai pendapat lain. Awal Ramadan dan hari raya mengikuti keputusan MUI melalui sidang isbat. Hitungan di aplikasi ini hanya alat bantu; untuk kasus khusus tanyakan kepada ulama atau amil resmi.</p>
+  <div class="row"><a class="btn" href="https://wa.me/6285263700456" target="_blank" rel="noopener">Hubungi via WhatsApp</a><button class="btn" id="pwa" hidden>Pasang di layar utama</button></div></div>
+ </section>
+<section id="saran" class="tab">
+ <h2>Kritik dan saran</h2>
+ <div class="card"><p class="mut" style="margin-top:0">Masukan Anda sangat berarti bagi kami. Jazakumullahu khairan.</p>
+  <label for="ksn">Nama (boleh dikosongkan)</label><input id="ksn" autocomplete="name">
+  <label for="ksj">Jenis masukan</label><select id="ksj"><option>Saran</option><option>Kritik</option></select>
+  <label for="ksp">Pesan</label><textarea id="ksp" rows="4"></textarea>
+  <div class="row" style="margin-top:10px"><button class="btn" id="ksk">Kirim lewat WhatsApp</button></div><p class="mut" id="ksm" role="status" style="margin-bottom:0"></p></div>
+</section>
+<section id="fikih" class="tab">
+ <h2>Tanya jawab fikih puasa</h2>
+ <details class="card"><summary>Lupa makan atau minum<span class="tg sh">Shahih</span></summary><p>Puasanya tetap sah dan dilanjutkan, karena itu rezeki yang Allah berikan.</p><details class="src"><summary>Sumber</summary><p>HR Bukhari dan Muslim dari Abu Hurairah.</p></details></details>
+ <details class="card"><summary>Muntah</summary><p>Muntah dengan sengaja membatalkan puasa dan wajib qadha; muntah yang tidak disengaja tidak membatalkan.</p><details class="src"><summary>Sumber</summary><p>IslamQA no. 38023.</p></details></details>
+ <details class="card"><summary>Bekam dan donor darah<span class="tg kh">Ada khilaf</span></summary><p>Hadits “orang yang membekam dan yang dibekam batal puasanya” (HR Abu Dawud no. 2367, dishahihkan al-Albani) dipakai Ibnu Utsaimin: bekam membatalkan puasa, dan donor darah tidak dibolehkan kecuali darurat (jika dilakukan, puasa pendonor batal dan diqadha). Keluar darah karena cabut gigi, luka, atau tes darah tidak membatalkan. Sebagian ulama lain berpendapat berbeda; tanyakan ustadz.</p><details class="src"><summary>Sumber</summary><p>Majalis Syahr Ramadhan hlm. 71 (Ibnu Utsaimin); Fatawa Lajnah Daimah 10/264; IslamQA no. 38023.</p></details></details>
+ <details class="card"><summary>Suntik dan infus</summary><p>Suntikan pengobatan murni (penisilin, insulin, vitamin, imunisasi) tidak membatalkan, baik di otot maupun urat nadi. Suntikan atau infus yang berisi sari makanan (gula, garam, nutrisi) dan transfusi darah membatalkan karena menggantikan makan dan minum.</p><details class="src"><summary>Sumber</summary><p>Fatawa Lajnah Daimah 10/19; Ibnu Baz (15/257); Ibnu Utsaimin (Majalis Syahr Ramadhan hlm. 70, Majmu’ Fatawa 19/199); IslamQA no. 38023, 49706, 250660.</p></details></details>
+ <details class="card"><summary>Obat tetes mata, telinga, hidung, dan semprot hidung</summary><p>Menurut keputusan Majma’ Fikih Islami tidak membatalkan selama rasanya tidak sampai ke tenggorokan. Pil di bawah lidah untuk serangan jantung juga tidak membatalkan.</p><details class="src"><summary>Sumber</summary><p>Keputusan Majma’ Fikih Islami (muktamar ke-10, Jeddah), dinukil IslamQA no. 250660.</p></details></details>
+ <details class="card"><summary>Keluar madzi</summary><p>Menurut pendapat yang kuat tidak membatalkan puasa, namun hindari hal-hal yang membangkitkan syahwat.</p><details class="src"><summary>Sumber</summary><p>IslamQA no. 38023.</p></details></details>
+ <details class="card"><summary>Berkumur, istinsyaq, dan siwak</summary><p>Berkumur dan istinsyaq boleh, tetapi jangan berlebihan agar air tidak tertelan (HR Abu Dawud dan Tirmidzi dari Laqith bin Shabirah). Bersiwak juga boleh bagi orang berpuasa.</p><details class="src"><summary>Sumber</summary><p>HR Abu Dawud dan Tirmidzi; siwak: HR Bukhari dan Muslim (“kalau tidak memberatkan umatku, kuperintahkan bersiwak setiap kali wudhu”). Periksa ke kitab aslinya.</p></details></details>
+ <details class="card"><summary>Junub dan mimpi basah<span class="tg sh">Shahih</span></summary><p>Mimpi basah tidak membatalkan puasa. Orang yang masih junub saat masuk Subuh puasanya sah dan ia mandi setelahnya.</p><details class="src"><summary>Sumber</summary><p>HR Bukhari dan Muslim dari Aisyah dan Ummu Salamah.</p></details></details>
+ <details class="card"><summary>Mencicipi masakan</summary><p>Boleh jika diperlukan dan tidak sampai tertelan.</p><details class="src"><summary>Sumber</summary><p>Atsar Ibnu Abbas yang disebut al-Bukhari (mu’allaq). Periksa ke kitab aslinya.</p></details></details>
+ <details class="card"><summary>Haid dan nifas</summary><p>Wanita yang haid atau nifas tidak berpuasa dan wajib mengqadha, meskipun darah keluar menjelang Magrib.</p><details class="src"><summary>Sumber</summary><p>IslamQA no. 38023; Fatawa Lajnah Daimah.</p></details></details>
+ <p class="mut">Bila ada khilaf, tanyakan kepada ustadz atau ulama yang terpercaya.</p>
+</section>
+<section id="qiyam" class="tab">
+ <h2>Qiyam Ramadan</h2>
+ <details class="card"><summary>Keutamaan qiyam Ramadan<span class="tg sh">Shahih</span></summary><p>Siapa yang menegakkan salat malam Ramadan karena iman dan mengharap pahala, diampuni dosanya yang telah lalu.</p><details class="src"><summary>Sumber</summary><p>HR Bukhari dan Muslim.</p></details></details>
+ <details class="card"><summary>Jumlah rakaat tarawih<span class="tg kh">Ada khilaf</span></summary><p>Dalil 11 rakaat: Aisyah menyatakan Nabi ﷺ tidak menambah di Ramadan maupun di luar Ramadan lebih dari sebelas rakaat (HR Bukhari dan Muslim). Dalil bahwa salat malam tidak dibatasi: “salat malam itu dua rakaat dua rakaat” (HR Bukhari 946, Muslim 749, dari Ibnu Umar), dan ini dipakai Ibnu Utsaimin. Ada yang memegang 11 rakaat (Ibnu Taimiyah), ada yang 20 rakaat plus witir (empat mazhab). Ikuti imam di masjid Anda dan jangan saling menyalahkan.</p><details class="src"><summary>Sumber</summary><p>IslamQA no. 9036; Bidayatul Mujtahid (dinukil kajian UIN Sunan Gunung Djati); detik.com (19 Feb 2026).</p></details></details>
+ <details class="card"><summary>Lailatul Qadar<span class="tg sh">Shahih</span></summary><p>Carilah pada malam ganjil di sepuluh malam terakhir (HR Bukhari dari Aisyah). Siapa yang menegakkan salat pada malam itu karena iman dan mengharap pahala, diampuni dosanya yang telah lalu (HR Bukhari dan Muslim).</p><details class="src"><summary>Sumber</summary><p>Shahih Bukhari dan Shahih Muslim.</p></details></details>
+ <details class="card"><summary>Doa Lailatul Qadar<span class="tg sh">Shahih</span></summary><div class="ar2" lang="ar">اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي</div><p><i>Allāhumma innaka ‘afuwwun tuhibbul-‘afwa fa‘fu ‘annī.</i> “Ya Allah, sesungguhnya Engkau Maha Pemaaf dan menyukai maaf, maka maafkanlah aku.”</p><details class="src"><summary>Sumber</summary><p>Aisyah bertanya kepada Nabi ﷺ doa apa yang dibaca bila menjumpai Lailatul Qadar. HR Tirmidzi, Ibnu Majah, Ahmad; dishahihkan at-Tirmidzi dan al-Hakim (NU Online). Sebagian riwayat menambah “karīmun”.</p></details></details>
+ <details class="card"><summary>Menghidupkan sepuluh malam terakhir<span class="tg sh">Shahih</span></summary><p>Bila memasuki sepuluh malam terakhir, Nabi ﷺ mengencangkan sarungnya, menghidupkan malamnya, dan membangunkan keluarganya.</p><details class="src"><summary>Sumber</summary><p>HR Bukhari dan Muslim dari Aisyah.</p></details></details>
+ <details class="card"><summary>I’tikaf<span class="tg sh">Shahih</span></summary><p>Nabi ﷺ beri’tikaf di masjid pada sepuluh hari terakhir Ramadan. Isi dengan salat, tilawah, zikir, dan doa.</p><details class="src"><summary>Sumber</summary><p>HR Bukhari no. 2020 dan Muslim.</p></details></details>
+</section>
+<section id="idulfitri" class="tab">
+ <h2>Panduan Idulfitri</h2>
+ <details class="card"><summary>Makan kurma ganjil sebelum berangkat<span class="tg sh">Shahih</span></summary><p>Nabi ﷺ tidak berangkat salat Idulfitri sebelum makan beberapa butir kurma, dalam jumlah ganjil.</p><details class="src"><summary>Sumber</summary><p>HR Bukhari no. 953 dari Anas bin Malik.</p></details></details>
+ <details class="card"><summary>Takbir</summary><p>Dikeraskan sejak malam Idulfitri hingga imam datang untuk salat; Ibnu Umar melakukannya (lihat QS Al-Baqarah: 185).</p><details class="src"><summary>Sumber</summary><p>Riwayat Walid bin Muslim dari al-Auza’i dan Malik, dinukil IslamQA no. 36442.</p></details></details>
+ <details class="card"><summary>Berjalan kaki ke tempat salat<span class="tg hs">Hasan</span></summary><p>Nabi ﷺ pergi dan pulang dari salat Id dengan berjalan kaki.</p><details class="src"><summary>Sumber</summary><p>HR Ibnu Majah, dihasankan al-Albani (IslamQA no. 49020).</p></details></details>
+ <details class="card"><summary>Jalan pergi dan pulang berbeda<span class="tg sh">Shahih</span></summary><p>Nabi ﷺ menempuh jalan yang berbeda ketika berangkat dan pulang pada hari Id.</p><details class="src"><summary>Sumber</summary><p>HR Bukhari no. 986 dari Jabir bin Abdillah.</p></details></details>
+ <details class="card"><summary>Ucapan selamat<span class="tg hs">Hasan</span></summary><p>Para sahabat saling mengucapkan “Taqabbalallāhu minnā wa minkum” (semoga Allah menerima amal kami dan amal kalian).</p><details class="src"><summary>Sumber</summary><p>Riwayat Jubair bin Nafir, sanadnya hasan menurut Ibnu Hajar (Fathul Bari 2/517); IslamQA no. 148039 dan 36442.</p></details></details>
+ <details class="card"><summary>Zakat fitrah sebelum salat Id</summary><p>Tunaikan sebelum salat Id; bila setelahnya, menjadi sedekah biasa.</p><details class="src"><summary>Sumber</summary><p>HR Abu Dawud; IslamQA no. 22888.</p></details></details>
+ <details class="card"><summary>Dilarang berpuasa pada hari raya<span class="tg sh">Shahih</span></summary><p>Nabi ﷺ melarang berpuasa pada Idulfitri dan Iduladha.</p><details class="src"><summary>Sumber</summary><p>HR Bukhari dan Muslim.</p></details></details>
+</section>
+<section id="lemah" class="tab">
+ <h2>Hadits lemah yang populer</h2>
+ <details class="card"><summary>“Tidurnya orang yang berpuasa adalah ibadah…”<span class="tg dh">Dha’if</span></summary><p>Hadits ini tidak shahih. Al-Baihaqi melemahkan sanadnya (perawi bernama Ma’ruf bin Hasan), dan riwayat serupa dari Tammam dinilai dha’if oleh al-Albani. Puasa bukan alasan bermalas-malasan; isilah dengan amal.</p><details class="src"><summary>Sumber</summary><p>IslamQA no. 106528; ringkasan dalam kitab 89 Kesalahan Seputar Puasa Ramadan (dikutip detik.com).</p></details></details>
+ <details class="card"><summary>“Awal Ramadan rahmat, pertengahannya maghfirah, akhirnya pembebasan dari neraka”<span class="tg dh">Dha’if</span></summary><p>Haditsnya lemah; di sanadnya ada perawi yang dinilai sangat lemah (Yusuf bin Ziyad). Seluruh Ramadan adalah rahmat, ampunan, dan pembebasan dari neraka sebagaimana hadits-hadits shahih.</p><details class="src"><summary>Sumber</summary><p>NU Online (Kualitas Hadits Pembagian Ramadhan Menjadi 3); IslamQA no. 21364.</p></details></details>
+ <details class="card"><summary>Doa berbuka “Allāhumma laka shumtu wa bika āmantu wa ‘alā rizqika afthartu”<span class="tg dh">Dha’if</span></summary><p>Riwayatnya dinilai lemah oleh banyak ahli hadits. Doa berbuka yang lebih kuat: “Dzahabazh-zhama’u wabtallatil-‘urūqu wa tsabatal-ajru insyā’allāh” (HR Abu Dawud, hasan).</p><details class="src"><summary>Sumber</summary><p>Pembahasan doa berbuka (mis. Mojok.co); HR Abu Dawud. Periksa takhrij di kitab hadits.</p></details></details>
+ <p class="mut">Cukuplah dengan hadits yang shahih. Keutamaan Ramadan sudah jelas dalam hadits shahih Bukhari dan Muslim.</p>
+</section>
+<section id="tilawah" class="tab">
+ <h2>Tilawah dan sedekah</h2>
+ <div class="card"><h3>Target khatam 30 juz</h3><div class="big" id="tj">0/30</div><div class="bar" role="progressbar" aria-label="Progres tilawah"><i id="tbr"></i></div><div class="jz" id="jz"></div>
+  <div class="row" style="margin-top:10px"><button class="btn" id="tr">Atur ulang</button></div>
+  <p class="mut" style="margin-bottom:0">Ketuk nomor juz yang sudah selesai dibaca. “Sebaik-baik kalian adalah yang mempelajari Al-Qur’an dan mengajarkannya.” (HR Bukhari)</p></div>
+ <div class="card"><h3>Catatan sedekah</h3><div class="lbl">Total tercatat</div><div class="big" id="sdt"></div>
+  <label for="sdn">Nominal (Rp)</label><input id="sdn" type="number" min="0" inputmode="numeric"><label for="sdk">Keterangan (opsional)</label><input id="sdk" maxlength="40">
+  <div class="row" style="margin:10px 0"><button class="btn solid" id="sda">Catat sedekah</button><button class="btn" id="sdr">Atur ulang</button></div><div id="sdl"></div></div>
+</section>
+<section id="rujukan" class="tab">
+ <h2>Rujukan</h2>
+ <div class="card"><h3>Kitab hadits</h3><ul style="margin:.3rem 0;padding-left:1.2rem"><li>Shahih al-Bukhari dan Shahih Muslim</li><li>Sunan Abu Dawud, Jami’ at-Tirmidzi, Sunan Ibnu Majah</li></ul></div>
+ <div class="card"><h3>Fatwa ulama</h3><ul style="margin:.3rem 0;padding-left:1.2rem"><li>Majmu’ Fatawa Syaikh Ibnu Baz</li><li>Majmu’ Fatawa wa Rasail dan Majalis Syahr Ramadhan, Syaikh Ibnu Utsaimin</li><li>Fatawa al-Lajnah ad-Da’imah lil Buhuts al-‘Ilmiyyah wal Ifta’</li><li>Keputusan Majma’ Fikih Islami tentang pembatal puasa dalam pengobatan</li></ul></div>
+ <div class="card"><h3>Situs rujukan</h3><p class="mut" style="margin-top:0">Nomor fatwa IslamQA (islamqa.info/id) yang dipakai: 9036, 21364, 22888, 36442, 38023, 49020, 49706, 49793, 66293, 106528, 148039, 250660.</p><p class="mut" style="margin-bottom:0">Ketetapan BAZNAS 1447 H/2026 (SK Ketua BAZNAS No. 14 Tahun 2026) dicantumkan sebagai pendapat lain. Awal Ramadan dan hari raya mengikuti keputusan MUI melalui sidang isbat (Fatwa MUI No. 2 Tahun 2004).</p></div>
+ <div class="card note"><h3>Catatan penting</h3><p style="margin:0">Nomor hadits dan fatwa mengikuti nukilan sumber di atas. Isi aplikasi ini belum ditinjau ustadz, jadi periksa kembali ke kitab aslinya dan tanyakan kepada ulama yang terpercaya sebelum dijadikan pegangan.</p></div>
+</section>
+<section id="panduanapp" class="tab">
+ <h2>Panduan aplikasi</h2>
+ <div class="card"><div class="lbl">Versi aplikasi</div><div class="big" id="av" style="font-size:1.8rem"></div>
+  <div class="row" style="margin-top:10px"><button class="btn" id="upd">Periksa pembaruan</button></div><p class="mut" id="updm" style="margin:8px 0 0">Panduan di halaman ini ikut diperbarui bersama versi HTML terbaru.</p></div>
+ <div class="card"><h3>Cara memakai</h3><ol style="margin:.3rem 0;padding-left:1.2rem;line-height:1.7">
+  <li>Pilih menu pada grid di bagian atas. Setelah masuk ke sebuah menu, ketuk bar “☰ Menu” untuk kembali.</li>
+  <li>Ketuk tombol <b>Sumber</b> untuk melihat dalil, perawi, dan rujukan.</li>
+  <li>Atur kota di menu <b>Jadwal</b> agar waktu salat sesuai tempat Anda.</li>
+  <li>Data qadha, tilawah, dan sedekah tersimpan hanya di perangkat ini.</li>
+  <li>Pasang di layar utama (menu <b>Tentang</b>) agar bisa dibuka tanpa internet.</li>
+  <li>Tekan <b>Periksa pembaruan</b> untuk memastikan Anda memakai versi terbaru.</li></ol></div>
+ <h3 style="margin:14px 0 8px">Fungsi tiap menu</h3><div id="pam" onclick="const g=event.target.dataset.go;if(g)document.querySelector('nav.mg button[data-t=&quot;'+g+'&quot;]').click()"></div>
+ <div class="card"><h3>Riwayat pembaruan</h3><div id="rw"></div></div>
+</section>
+</main>
+<footer>Powered by <a href="https://wa.me/6285263700456" target="_blank" rel="noopener">IZUHA COMPANY TEAM</a> ©2026 <span class="mut" id="ver"></span></footer>
+<div class="toast" id="toast" hidden><span></span><button class="btn" onclick="location.reload()">Muat ulang</button></div>
+
+<script>
+const $=s=>document.querySelector(s),rp=n=>'Rp'+Math.round(n||0).toLocaleString('id-ID'),v=id=>+$(id).value||0;
+const fd=(d,o)=>d.toLocaleDateString('id-ID',o||{weekday:'long',day:'numeric',month:'long',year:'numeric'}).replace('Minggu','Ahad').replace(/\bMin\b/,'Ahd');
+/* Isi C.start dan C.eid (format YYYY-MM-DD) setelah ada keputusan MUI/sidang isbat; src = keterangan sumber. */
+/* Versi: ubah APP.v dan tambah entri RIWAYAT setiap kali HTML diperbarui; Panduan Aplikasi ikut berubah otomatis. */
+const APP={v:'3.1.0',t:'Desember 2026'};
+const RIWAYAT=[['3.1.0','Desember 2026',['Loading dengan garis progres dan persen 0–100%','Halaman Panduan Aplikasi dan riwayat pembaruan','Teks berjalan memakai “Allah subhanahu wa ta’ala”']],['3.0.0','Desember 2026',['Menu Zakat dan Fidyah dikoreksi dengan rujukan ulama salaf','Tombol Sumber, halaman Rujukan, dan label derajat hadits','Tanya Jawab, Qiyam, Idulfitri, Hadits Lemah, Tilawah, dan Sedekah','Waktu lima salat dan pengingat']],['2.0.0','Desember 2026',['Menu grid 3 kolom dan pelacak qadha baru','Teks berjalan, dalil, tentang kami, kritik saran, dan PWA']],['1.0.0','Desember 2026',['Rilis awal: puasa sunnah, imsakiyah, zakat, dan fidyah']]];
+const PANDUAN={beranda:'Hitung mundur menuju Ramadan, waktu imsak, Subuh, dan Magrib hari ini, dalil puasa, serta catatan penetapan awal Ramadan menurut keputusan MUI.',
+panduan:'Hukum, syarat, rukun, niat, sahur dan berbuka, pembatal puasa, serta keringanan bagi yang berudzur.',
+fikih:'Jawaban singkat atas pertanyaan fikih puasa (suntik, bekam, obat tetes, dan lainnya), lengkap dengan sumber dan tanda khilaf.',
+jadwal:'Jadwal imsakiyah 30 hari dan waktu lima salat untuk kota pilihan Anda, serta pengingat imsak, Subuh, dan Magrib.',
+sunnah:'Daftar puasa sunnah (Senin Kamis, Ayyamul Bidh, Daud, Arafah, Asyura, Syawal, Sya’ban) beserta dalil dan tanggal berikutnya.',
+zakat:'Hitung zakat fitrah (makanan pokok), zakat mal, dan zakat penghasilan, serta daftar lembaga penyaluran.',
+fidyah:'Hitung fidyah dalam bentuk makanan dan pendapat lain dengan uang, serta lembaga penyaluran.',
+qadha:'Catat jumlah utang puasa; setiap kali dibayar, sisanya berkurang otomatis dan riwayatnya tersimpan.',
+qiyam:'Tarawih, Lailatul Qadar, doa malam Lailatul Qadar, menghidupkan sepuluh malam terakhir, dan i’tikaf.',
+idulfitri:'Amalan sunnah hari raya: takbir, kurma, jalan berbeda, ucapan selamat, dan larangan puasa.',
+lemah:'Hadits-hadits lemah yang sering beredar di bulan Ramadan beserta penjelasannya.',
+tilawah:'Pelacak khatam 30 juz dan catatan sedekah selama Ramadan.',
+rujukan:'Daftar kitab hadits, kitab fatwa, dan nomor fatwa yang dipakai sebagai sumber.',
+tentang:'Tentang aplikasi, sumber data, kontak WhatsApp, dan tombol pasang di layar utama.',
+saran:'Kirim kritik dan saran lewat WhatsApp ke pengembang.'};
+const C={est:'2027-02-08',start:'',eid:'',src:'',fitrah:50000,fidyah:65000,emas:1078609};
+const KOTA=[['Jakarta',-6.2,106.85,7],['Bandung',-6.92,107.61,7],['Semarang',-6.97,110.42,7],['Yogyakarta',-7.8,110.36,7],['Surabaya',-7.25,112.75,7],['Medan',3.59,98.67,7],['Pekanbaru',0.51,101.45,7],['Padang',-0.95,100.35,7],['Banda Aceh',5.55,95.32,7],['Palembang',-2.98,104.76,7],['Bandar Lampung',-5.43,105.26,7],['Pontianak',-0.03,109.33,7],['Banjarmasin',-3.32,114.59,8],['Balikpapan',-1.27,116.83,8],['Makassar',-5.15,119.43,8],['Manado',1.49,124.84,8],['Denpasar',-8.65,115.22,8],['Mataram',-8.58,116.12,8],['Kupang',-10.18,123.61,8],['Ambon',-3.7,128.18,9],['Jayapura',-2.53,140.72,9]];
+const LAZ=[['BAZNAS','https://baznas.go.id','Lembaga resmi negara'],['Dompet Dhuafa','https://www.dompetdhuafa.org','LAZ nasional'],['Rumah Zakat','https://www.rumahzakat.org','LAZ nasional'],['LAZISMU','https://lazismu.org','LAZ Muhammadiyah'],['NU Care-LAZISNU','https://nucare.id','LAZ Nahdlatul Ulama'],['Inisiatif Zakat Indonesia','https://izi.or.id','LAZ nasional']];
+let me=KOTA[0],off=0;
+/* Hijriah */
+const HF=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric'});
+const hj=d=>{const p={};HF.formatToParts(new Date(d.getTime()+off*864e5)).forEach(x=>p[x.type]=+x.value);return p};
+const BLN=['Muharram','Safar','Rabiul Awal','Rabiul Akhir','Jumadil Awal','Jumadil Akhir','Rajab','Sya’ban','Ramadan','Syawal','Dzulqa’dah','Dzulhijjah'];
+const today=()=>{const t=new Date();t.setHours(0,0,0,0);return t};
+function nxt(f){const t=today();for(let i=0;i<420;i++){const d=new Date(t);d.setDate(t.getDate()+i);if(f(hj(d),d))return d}}
+/* Waktu salat */
+function waktu(d,[,lat,lng,tz]){const R=Math.PI/180,D=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),12)/864e5+2440587.5-2451545,
+g=(357.529+.98560028*D)%360,q=(280.459+.98564736*D)%360,L=q+1.915*Math.sin(g*R)+.02*Math.sin(2*g*R),e=23.439-4e-7*D,
+ra=((Math.atan2(Math.cos(e*R)*Math.sin(L*R),Math.cos(L*R))/R/15)+24)%24,eq=((q/15-ra+12)%24+24)%24-12,dec=Math.asin(Math.sin(e*R)*Math.sin(L*R)),
+noon=12+tz-lng/15-eq,h=a=>Math.acos(Math.max(-1,Math.min(1,(Math.sin(a*R)-Math.sin(lat*R)*Math.sin(dec))/(Math.cos(lat*R)*Math.cos(dec)))))/R/15;
+const al=Math.atan(1/(1+Math.tan(Math.abs(lat*R-dec))))/R;return{subuh:noon-h(-20)+2/60,zhuhur:noon+2/60,asar:noon+h(al)+2/60,magrib:noon+h(-.833)+2/60,isya:noon+h(-18)+2/60}}
+const hm=h=>{const m=Math.round(((h%24)+24)%24*60);return String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const startD=()=>new Date((C.start||C.est)+'T00:00');
+/* Beranda */
+function beranda(){const t=today(),s=startD(),n=Math.round((s-t)/864e5),k=hj(t);
+$('#hj').textContent=fd(t)+' · '+k.day+' '+BLN[k.month-1]+' '+k.year+' H';
+let big,sub;if(n>0){big=n+' hari';sub='menuju 1 Ramadan 1448 H'}else if(n>-30){big='Hari ke-'+(1-n);sub='Ramadan 1448 H'}else{big='Semoga diterima';sub='Ramadan 1448 H telah usai'}
+$('#hs').textContent=C.start?'Ditetapkan':'Perkiraan hisab';$('#hb').textContent=big;$('#hsub').textContent=sub;
+const w=waktu(t,me);$('#s1').textContent=hm(w.subuh-10/60);$('#s2').textContent=hm(w.subuh);$('#s3').textContent=hm(w.magrib);$('#hl').textContent='Waktu hari ini untuk '+me[0]+'. Ganti kota di menu Jadwal.';
+$('#st').textContent=(C.start?'Awal Ramadan: '+fd(s)+(C.src?' ('+C.src+')':'')+'. ':'Awal Ramadan: menunggu keputusan MUI. Tanggal di atas masih perkiraan ('+fd(s,{day:'numeric',month:'long',year:'numeric'})+'). ')+(C.eid?'Idulfitri: '+fd(new Date(C.eid+'T00:00'))+'.':'Idulfitri: menunggu keputusan MUI.');}
+/* Jadwal */
+function jadwal(){const w=waktu(today(),me);$('#fv').innerHTML=[['Subuh','subuh'],['Zhuhur','zhuhur'],['Ashar','asar'],['Magrib','magrib'],['Isya','isya']].map(([n,k])=>'<div><b>'+hm(w[k])+'</b><span>'+n+'</span></div>').join('');rem();$('#sb').textContent=hm(w.subuh);$('#sbm').textContent=me[0]+' · imsak '+hm(w.subuh-10/60);
+const s=startD(),t=today();$('#jt').textContent='Awal Ramadan '+(C.start?'sesuai keputusan MUI':'masih perkiraan; tabel diperbarui setelah keputusan MUI')+' · '+me[0];
+$('#tb').innerHTML=Array.from({length:30},(_,i)=>{const d=new Date(s);d.setDate(s.getDate()+i);const x=waktu(d,me);return`<tr class="${+d==+t?'now':''}"><td>${i+1}</td><td>${fd(d,{weekday:'short',day:'numeric',month:'short'})}</td><td>${hm(x.subuh-10/60)}</td><td>${hm(x.subuh)}</td><td>${hm(x.magrib)}</td></tr>`}).join('');beranda()}
+/* Sunnah */
+const SUN=[
+['Senin dan Kamis','Setiap pekan','Amal diangkat pada dua hari ini. Nabi ﷺ menjelaskan Senin adalah hari kelahiran dan turunnya wahyu.','HR Muslim (Abu Qatadah); HR Tirmidzi dan Nasa’i (Aisyah)',(h,d)=>d.getDay()==1||d.getDay()==4],
+['Ayyamul Bidh','Tanggal 13, 14, 15 tiap bulan Hijriah','Tiga hari tiap bulan seperti puasa sepanjang tahun.','Wasiat kepada Abu Hurairah: HR Bukhari dan Muslim; penentuan tanggal: HR Tirmidzi dan Nasa’i (Abu Dzar, hasan)',h=>h.day>=13&&h.day<=15],
+['Puasa Daud','Selang-seling, mulai kapan saja','Sehari puasa, sehari tidak. Puasa yang paling dicintai Allah.','HR Bukhari dan Muslim (Abdullah bin Amr)',null],
+['Puasa Arafah','9 Dzulhijjah (bagi yang tidak berhaji)','Menghapus dosa setahun yang lalu dan setahun yang akan datang.','HR Muslim (Abu Qatadah)',h=>h.month==12&&h.day==9],
+['Tasu’a dan Asyura','9 dan 10 Muharram','Asyura menghapus dosa setahun yang lalu. Nabi ﷺ berniat menambah puasa tanggal 9.','HR Muslim (Abu Qatadah, Ibnu Abbas)',h=>h.month==1&&(h.day==9||h.day==10)],
+['Enam hari Syawal','Mulai 2 Syawal, setelah Ramadan','Puasa Ramadan lalu enam hari Syawal seperti puasa setahun penuh.','HR Muslim (Abu Ayyub al-Anshari)',h=>h.month==10&&h.day==2],
+['Bulan Sya’ban','Banyak berpuasa di bulan Sya’ban','Nabi ﷺ paling banyak berpuasa sunnah di bulan ini.','HR Bukhari dan Muslim (Aisyah)',h=>h.month==8&&h.day==1]];
+function sunnah(){off=+$('#off').value;$('#sl').innerHTML=SUN.map(([n,k,f,r,fn])=>{const d=fn&&nxt(fn);return`<div class="card"><h3>${n}</h3><div class="mut">${k}</div><p style="margin:.5rem 0">${f}</p><div class="mut">${r}</div>${d?`<div class="nx">Berikutnya: ${fd(d)}</div>`:''}</div>`}).join('')}
+function soon(){const l=[['Senin/Kamis',SUN[0][4]],['Ayyamul Bidh',SUN[1][4]],['Arafah',SUN[3][4]],['Asyura',SUN[4][4]]];$('#soon').innerHTML=l.map(([n,f])=>`<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--ln)"><span>${n}</span><span class="nx">${fd(nxt(f),{weekday:'short',day:'numeric',month:'short',year:'numeric'})}</span></div>`).join('')}
+/* Hitung */
+const f2=n=>n.toLocaleString('id-ID',{maximumFractionDigits:2});
+function hitung(){const j=v('#zj'),k=+$('#zk').value;$('#zr').textContent=f2(j*k)+' kg';$('#zb').textContent=j+' jiwa × 1 sha’ (±'+f2(k)+' kg) makanan pokok, misalnya beras';$('#zr2').textContent=rp(j*v('#zn'));
+const g=v('#eg'),net=v('#m1')+v('#m2')+v('#m3')+v('#m4')-v('#m5'),nis=85*g;
+if(!g){$('#mr').textContent='Isi harga emas';$('#mb').textContent='Nisab = 85 gram emas murni × harga per gram.'}else{const ok=net>=nis&&$('#hl2').checked;$('#mr').textContent=ok?rp(net*.025):rp(0);$('#mb').textContent='Harta bersih '+rp(net)+' · nisab '+rp(nis)+' · '+(net<nis?'belum mencapai nisab':ok?'wajib zakat 2,5%':'nisab tercapai, tunggu haul satu tahun')}
+const p=v('#pg'),pk=p>=7640144;$('#pr').textContent=pk?rp(p*.025):rp(0);$('#pb').textContent=pk?'Mencapai nisab bulanan BAZNAS, 2,5% dari penghasilan bruto':'Belum mencapai nisab BAZNAS Rp7.640.144 per bulan';
+const f=v('#fh'),q=+$('#fk').value;$('#fr').textContent=f2(f*q)+' kg';$('#fb').textContent=f+' hari × '+f2(q)+' kg makanan pokok';$('#fr2').textContent=rp(f*v('#fn'))}
+/* Pasang */
+$('#zn').value=C.fitrah;$('#fn').value=C.fidyah;
+document.querySelectorAll('#zakat input,#fidyah input,#zakat select,#fidyah select').forEach(i=>{i.addEventListener('input',hitung);i.addEventListener('change',hitung)});
+const lz=LAZ.map(([n,u,k])=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--ln)"><div><b>${n}</b><div class="mut">${k}</div></div><a class="btn" href="${u}" target="_blank" rel="noopener">Buka situs</a></div>`).join('')+'<p class="mut">Pastikan lembaga berizin Kementerian Agama sebelum menyalurkan. Pembayaran dilakukan langsung di situs lembaga, bukan di aplikasi ini.</p>';
+$('#lz1').innerHTML=lz;$('#lz2').innerHTML=lz;
+$('#kota').innerHTML=KOTA.map((k,i)=>`<option value="${i}">${k[0]}</option>`).join('');
+$('#kota').onchange=e=>{me=KOTA[e.target.value];jadwal()};
+$('#gps').onclick=()=>navigator.geolocation&&navigator.geolocation.getCurrentPosition(p=>{const g=p.coords.longitude;me=['Lokasi saya',p.coords.latitude,g,g<115?7:g<126?8:9];jadwal()},()=>alert('Lokasi tidak bisa diakses. Pilih kota dari daftar.'));
+$('#off').onchange=()=>{sunnah();soon();beranda()};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button,.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#'+b.dataset.t).classList.add('on');document.body.classList.toggle('sub',b.dataset.t!='beranda');document.body.classList.toggle('c',b.dataset.t!='beranda');$('#mtt').textContent=b.textContent;$('main').scrollIntoView({block:'start'})});
+$('#mt').onclick=()=>document.body.classList.toggle('c');
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=e=>{e.preventDefault();document.querySelector('nav.mg button[data-t="'+b.dataset.go+'"]').click()});
+jadwal();sunnah();soon();hitung();
+/* Qadha */
+let Q={total:0,log:[]};try{const j=JSON.parse(localStorage.getItem('izh-qadha2')||'null');if(j&&Array.isArray(j.log))Q=j}catch(e){}
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function qdraw(){const d=Q.log.length,r=Math.max(0,Q.total-d),n=Math.round((startD()-today())/864e5);
+$('#qs').textContent=r+' hari';$('#qb').style.width=(Q.total?Math.min(100,d/Q.total*100):0)+'%';
+$('#qd').textContent=Q.total?'Sudah dibayar '+d+' dari '+Q.total+' hari'+(r>0&&n>0?'. Waktu tersisa sekitar '+n+' hari sebelum Ramadan berikutnya (perkiraan).':r==0?'. Alhamdulillah, semua utang puasa sudah lunas.':'.'):'Isi jumlah puasa yang harus dibayar di bawah.';
+$('#qa1').disabled=r<=0;$('#qa2').disabled=!d;
+$('#ql').innerHTML=d?Q.log.slice().reverse().map((x,i)=>'<div class="lr"><span>Puasa ke-'+(d-i)+'</span><span class="mut">'+fd(new Date(x+'T00:00'),{weekday:'long',day:'numeric',month:'short',year:'numeric'})+'</span></div>').join(''):'<p class="mut" style="margin:0">Belum ada pembayaran tercatat.</p>';
+try{localStorage.setItem('izh-qadha2',JSON.stringify(Q))}catch(e){}}
+$('#qa1').onclick=()=>{if(Q.log.length<Q.total){Q.log.push(iso(new Date()));qdraw()}};
+$('#qa2').onclick=()=>{Q.log.pop();qdraw()};
+$('#qsv').onclick=()=>{const n=Math.max(0,Math.floor(v('#qt')));Q.total=n;if(Q.log.length>n)Q.log=Q.log.slice(0,n);qdraw()};
+$('#qrs').onclick=()=>{Q={total:0,log:[]};$('#qt').value='';qdraw()};$('#qt').value=Q.total||'';qdraw();
+/* Tilawah dan sedekah */
+let T=[];try{T=JSON.parse(localStorage.getItem('izh-juz')||'[]')}catch(e){}
+function tdraw(){$('#jz').innerHTML=Array.from({length:30},(_,i)=>'<button data-j="'+(i+1)+'" class="'+(T.includes(i+1)?'on':'')+'" aria-pressed="'+T.includes(i+1)+'">'+(i+1)+'</button>').join('');$('#tj').textContent=T.length+'/30';$('#tbr').style.width=T.length/30*100+'%';try{localStorage.setItem('izh-juz',JSON.stringify(T))}catch(e){}}
+$('#jz').onclick=e=>{const j=+e.target.dataset.j;if(!j)return;T=T.includes(j)?T.filter(x=>x!=j):[...T,j];tdraw()};$('#tr').onclick=()=>{T=[];tdraw()};tdraw();
+let S=[];try{S=JSON.parse(localStorage.getItem('izh-sdk')||'[]')}catch(e){}
+const esc=t=>t.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function sdraw(){$('#sdt').textContent=rp(S.reduce((a,x)=>a+x.n,0));$('#sdl').innerHTML=S.slice(-5).reverse().map(x=>'<div class="lr"><span>'+esc(x.k||'Sedekah')+'</span><b>'+rp(x.n)+'</b></div>').join('')||'<p class="mut" style="margin:0">Belum ada catatan.</p>';try{localStorage.setItem('izh-sdk',JSON.stringify(S))}catch(e){}}
+$('#sda').onclick=()=>{const n=v('#sdn');if(n>0){S.push({n,k:$('#sdk').value.trim().slice(0,40)});$('#sdn').value='';$('#sdk').value='';sdraw()}};$('#sdr').onclick=()=>{S=[];sdraw()};sdraw();
+/* Pengingat */
+var RT;function rem(){clearTimeout(RT);if(!$('#rm').checked||!('Notification' in window)||Notification.permission!=='granted')return;
+const n=new Date(),w=waktu(n,me),b=new Date(n.getFullYear(),n.getMonth(),n.getDate()),L=[['Imsak',w.subuh-10/60],['Waktu Subuh',w.subuh],['Waktu Magrib',w.magrib]].map(([t,h])=>[t,new Date(b.getTime()+h*36e5)]).filter(x=>x[1]>n).sort((a,c)=>a[1]-c[1]),nx=L[0];
+RT=setTimeout(()=>{if(nx)try{new Notification('IZH-RAMADHAN',{body:nx[0]+' ('+me[0]+')',icon:'icons/icon-192.png'})}catch(e){}rem()},nx?nx[1]-n+500:36e5)}
+try{$('#rm').checked=localStorage.getItem('izh-rm')=='1'}catch(e){}
+$('#rm').onchange=()=>{try{localStorage.setItem('izh-rm',$('#rm').checked?'1':'0')}catch(e){}
+if($('#rm').checked){if(!('Notification' in window)){$('#rmm').textContent='Perangkat ini tidak mendukung notifikasi.';$('#rm').checked=false}else Notification.requestPermission().then(p=>{if(p!=='granted'){$('#rm').checked=false;$('#rmm').textContent='Izin notifikasi ditolak. Aktifkan lewat pengaturan peramban.'}rem()})}else rem()};
+/* Kritik dan saran */
+$('#ksk').onclick=()=>{const p=$('#ksp').value.trim();if(!p){$('#ksm').textContent='Tuliskan pesan Anda terlebih dahulu.';return}
+const n=$('#ksn').value.trim()||'Pengguna IZH-RAMADHAN';$('#ksm').textContent='Membuka WhatsApp...';
+window.open('https://wa.me/6285263700456?text='+encodeURIComponent("Assalamu'alaikum IZUHA COMPANY TEAM.\n"+$('#ksj').value+' untuk IZH-RAMADHAN dari '+n+':\n'+p),'_blank','noopener')};
+/* PWA */
+let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('#pwa').hidden=false});
+$('#pwa').onclick=()=>{if(dp){dp.prompt();dp=null;$('#pwa').hidden=true}};
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+/* Panduan aplikasi dan pembaruan */
+function pa(){[...document.querySelectorAll('nav.mg button')].filter(b=>b.dataset.t!='panduanapp').forEach(()=>0);
+$('#pam').innerHTML=[...document.querySelectorAll('nav.mg button')].filter(b=>b.dataset.t!='panduanapp').map(b=>{const k=b.dataset.t,d=PANDUAN[k];if(!d)console.warn('Panduan aplikasi belum ada untuk menu:',k);
+return '<details class="card"><summary>'+esc(b.textContent)+'</summary><p>'+(d||'Belum ada penjelasan untuk menu ini.')+'</p><button class="btn" data-go="'+k+'">Buka menu</button></details>'}).join('');
+$('#rw').innerHTML=RIWAYAT.map(([v,t,l])=>'<div style="margin:0 0 10px"><b>Versi '+v+'</b> <span class="mut">· '+t+'</span><ul style="margin:.3rem 0;padding-left:1.2rem">'+l.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>').join('');
+$('#av').textContent='Versi '+APP.v+' · '+APP.t;$('#ver').textContent='v'+APP.v}
+function cek(man){const m=$('#updm');if(!/^https?:/.test(location.protocol)){if(man)m.textContent='Pemeriksaan pembaruan berjalan saat aplikasi dibuka lewat internet (HTTPS).';return}
+if(man)m.textContent='Memeriksa...';
+fetch(location.href.split('#')[0],{cache:'no-store'}).then(r=>r.text()).then(t=>{const x=t.match(/const APP=\{v:'([\d.]+)'/);
+if(x&&x[1]!==APP.v){m.innerHTML='Versi baru '+x[1]+' tersedia. <button class="btn" onclick="location.reload()">Muat ulang</button>';$('#toast span').textContent='Versi baru '+x[1]+' tersedia';$('#toast').hidden=false}
+else if(man)m.textContent='Aplikasi sudah versi terbaru ('+APP.v+').'}).catch(()=>{if(man)m.textContent='Tidak dapat memeriksa saat ini (tidak ada koneksi).'})}
+$('#upd').onclick=()=>cek(true);pa();cek(false);
+/* Splash: garis progres dan persen 0-100% selama 5 detik */
+const SP=[[25,'Memuat jadwal imsakiyah...'],[55,'Menyiapkan data zakat dan fidyah...'],[85,'Memeriksa kalender Hijriah...'],[100,'Hampir siap...']];
+(function(){const t0=performance.now(),D=5000;function f(now){const p=Math.min(1,(now-t0)/D),n=Math.floor(p*100);
+$('#pbi').style.width=n+'%';$('#pct').textContent=n+'%';$('#spb').setAttribute('aria-valuenow',n);
+$('#stt').textContent=(SP.find(x=>n<x[0])||SP[3])[1];
+if(p<1){requestAnimationFrame(f);return}
+$('#pbi').style.width='100%';$('#pct').textContent='100%';$('.spin').style.display='none';$('#stt').textContent='✓ IZH-RAMADHAN siap dipakai';
+setTimeout(()=>{$('#sp').classList.add('out');setTimeout(()=>$('#sp').remove(),600)},700)}
+requestAnimationFrame(f)})();
+</script></body></html>
